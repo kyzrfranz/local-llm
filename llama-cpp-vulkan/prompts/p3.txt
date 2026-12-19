@@ -1,0 +1,1 @@
+A coding agent applied a patch, the test suite now hangs instead of failing, and the only signal is that one new integration test never returns. Produce a strict diagnostic blueprint: the ordered hypotheses to check, how to isolate a hang from a failure, and the decision tree for where to look first.

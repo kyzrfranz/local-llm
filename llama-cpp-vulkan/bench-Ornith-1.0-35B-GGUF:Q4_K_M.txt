@@ -1,0 +1,17 @@
+MESA_VK_DEVICE_SELECT=1002:1586 \
+HF_HOME=/var/lib/llama/hf HF_HUB_OFFLINE=0 \
+nix shell nixpkgs#llama-cpp-vulkan -c llama-bench \
+  --hf-repo deepreinforce-ai/Ornith-1.0-35B-GGUF \
+  --hf-file ornith-1.0-35b-Q4_K_M.gguf \
+  -ngl 99 -p 1024 -n 256
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon 8060S Graphics (RADV STRIX_HALO) (radv) | uma: 1 | fp16: dot2 | bf16: 0 | warp size: 64 | shared memory: 65536 | int dot: 1 | matrix cores: KHR_coopmat
+load_backend: loaded Vulkan backend from /nix/store/mqq37s52wv4z59wa4g5gccij5iacjawp-llama-cpp-9608/bin/libggml-vulkan.so
+load_backend: loaded CPU backend from /nix/store/mqq37s52wv4z59wa4g5gccij5iacjawp-llama-cpp-9608/bin/libggml-cpu-zen4.so
+Downloading ornith-1.0-35b-Q4_K_M.gguf ───────────────────────────── 100%
+| model                          |       size |     params | backend    | ngl |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | --------------: | -------------------: |
+| qwen35moe 35B.A3B Q4_K - Medium |  19.70 GiB |    34.66 B | Vulkan     |  99 |          pp1024 |       1081.75 ± 9.91 |
+| qwen35moe 35B.A3B Q4_K - Medium |  19.70 GiB |    34.66 B | Vulkan     |  99 |           tg256 |         75.08 ± 0.06 |
+
+build: 70b54e1 (9608)

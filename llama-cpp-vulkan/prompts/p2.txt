@@ -1,0 +1,1 @@
+A 4,000-line Java module handles auth, and we're splitting it into a Kotlin auth-core library plus a thin Java adapter, with no behavior change and no break to the 30+ call sites. Produce a strict execution blueprint: the decomposition, the safe ordering of extractions, what must be verified at each step, and where the risks are.
